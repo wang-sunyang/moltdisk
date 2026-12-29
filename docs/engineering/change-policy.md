@@ -28,7 +28,9 @@
 
 | 级别 | 判定 | 必须做的事 |
 |---|---|---|
-| A 治理类 | 只动 `docs/**`、`.github/**`、`README.md`、`README.zh-CN.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`AGENTS.md`、`AUTHORS.md`、`.mailmap`、`LICENSE`、`TRADEMARK.md` | 不需改版本；需通过文档门禁（见第四节） |
+| A 治理类 | 只动 `docs/**`、`.github/**`、`scripts/**`、`README.md`、`README.zh-CN.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`AGENTS.md`、`AUTHORS.md`、`.mailmap`、`LICENSE`、`TRADEMARK.md` | 不需改版本；需通过文档门禁（见第四节） |
+> `scripts/**` 指治理脚本（变更门禁、大小提醒、生成物校验等），归 A 治理类。产品代码或构建产物不得放入 `scripts/` 规避分类；放入即视为分类错误，由评审驳回。
+
 | B 内部改动 | 动 `src/**`、`tests/**`，但不改变对外可观察行为 | `cargo test` + `clippy` + `fmt` 必须通过；PR 描述写清「为什么不是行为变更」；声明 `no-changeset` 须维护者写入确认行 |
 | C 功能改动 | 新增规则、新增子命令/参数、改变输出字段或默认开关 | 必须更新 `CHANGELOG.md` 与 `Cargo.toml` 的 `version`，按 SemVer 递增 |
 | D 破坏性改动 | 改变既有参数语义或输出格式（破坏脚本解析）、改变退出码含义、把 `default: false` 的规则改为默认开启、提高 MSRV、改变发布产物命名 | 必须先写 ADR，独立 PR，附迁移说明与回滚方式 |
